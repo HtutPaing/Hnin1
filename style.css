@@ -1,0 +1,337 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at top, #1a1a40, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    position: relative;
+}
+
+/* MAIN CARD */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    padding: 40px 60px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255, 0, 150, 0.4);
+    z-index: 10;
+    animation: zoomIn 1.2s ease;
+    max-width: 700px;
+    min-width: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* TITLE */
+h1 {
+    font-size: 3.5em;
+    color: #ff4fd8;
+    text-shadow: 0 0 15px #ff4fd8, 0 0 30px rgba(255, 79, 216, 0.5);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    margin-top: 10px;
+    color: #ffd6ff;
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255, 214, 255, 0.7);
+}
+
+/* CAKE */
+.cake {
+    font-size: 90px;
+    margin: 25px 0;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    transition: transform 0.3s;
+    display: inline-block;
+    position: relative;
+}
+
+.cake:hover {
+    transform: scale(1.2);
+}
+
+/* Candle Flame */
+.candle-flame {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 30px;
+    background: linear-gradient(to top, #ff9a00, #ff4fd8, #ffd6ff);
+    border-radius: 50% 50% 20% 20%;
+    animation: flicker 0.8s infinite alternate;
+    display: none;
+}
+
+/* MESSAGE */
+p {
+    font-size: 1.2em;
+    color: #eee;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border-left: 4px solid #ff4fd8;
+}
+
+/* BUTTON */
+button {
+    padding: 14px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(45deg, #ff4fd8, #7f00ff);
+    color: white;
+    font-size: 1em;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 79, 216, 0.8);
+    transition: all 0.3s;
+    font-weight: bold;
+    margin: 8px;
+    min-width: 180px;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255, 79, 216, 1);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Music Button */
+.music-btn {
+    background: linear-gradient(45deg, #00ccff, #7f00ff);
+    box-shadow: 0 0 20px rgba(0, 204, 255, 0.8);
+}
+
+.music-btn:hover {
+    box-shadow: 0 0 30px rgba(0, 204, 255, 1);
+}
+
+/* Additional Features Buttons */
+.additional-features {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.additional-features button {
+    padding: 10px 20px;
+    font-size: 0.9em;
+    min-width: 140px;
+}
+
+#moreConfettiBtn {
+    background: linear-gradient(45deg, #00ff88, #00ccff);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.8);
+}
+
+#blowCandleBtn {
+    background: linear-gradient(45deg, #ffaa00, #ff4fd8);
+    box-shadow: 0 0 20px rgba(255, 170, 0, 0.8);
+}
+
+/* BALLOONS */
+.balloon {
+    position: absolute;
+    bottom: -150px;
+    font-size: 60px;
+    animation: float 10s linear infinite;
+    z-index: 1;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    user-select: none;
+    pointer-events: none;
+}
+
+.balloon:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    color: #ff4fd8;
+}
+
+.balloon:nth-child(2) {
+    left: 30%;
+    animation-delay: 2s;
+    color: #7f00ff;
+}
+
+.balloon:nth-child(3) {
+    left: 50%;
+    animation-delay: 4s;
+    color: #00ff88;
+}
+
+.balloon:nth-child(4) {
+    left: 70%;
+    animation-delay: 1s;
+    color: #ffaa00;
+}
+
+.balloon:nth-child(5) {
+    left: 90%;
+    animation-delay: 3s;
+    color: #00ccff;
+}
+
+/* CONFETTI */
+.confetti {
+    position: absolute;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    animation: fall 5s linear infinite;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ANIMATIONS */
+@keyframes float {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.4);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes flicker {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: translateX(-50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 79, 216, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(255, 79, 216, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 79, 216, 0);
+    }
+}
+
+/* Pulse animation for special effects */
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .card {
+        min-width: 90%;
+        padding: 30px 20px;
+        margin: 20px;
+    }
+    
+    h1 {
+        font-size: 2.5em;
+    }
+    
+    h2 {
+        font-size: 1.8em;
+    }
+    
+    .cake {
+        font-size: 70px;
+    }
+    
+    p {
+        font-size: 1em;
+        padding: 10px;
+    }
+    
+    button {
+        padding: 12px 25px;
+        font-size: 0.9em;
+        min-width: 160px;
+        margin: 5px;
+    }
+    
+    .balloon {
+        font-size: 50px;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.5em;
+    }
+    
+    .cake {
+        font-size: 60px;
+    }
+    
+    .additional-features {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .additional-features button {
+        width: 100%;
+        max-width: 200px;
+    }
+}
